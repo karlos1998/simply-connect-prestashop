@@ -16,7 +16,7 @@ use SimplyConnect\PrestaShop\Worker;
 
 final class Simplyconnectsms extends Module {
     public function __construct() {
-        $this->name='simplyconnectsms'; $this->tab='advertising_marketing'; $this->version='0.1.0'; $this->author='Simply Connect';
+        $this->name='simplyconnectsms'; $this->tab='advertising_marketing'; $this->version='0.2.0'; $this->author='Simply Connect';
         $this->need_instance=0; $this->bootstrap=true; $this->ps_versions_compliancy=['min'=>'8.1.0','max'=>_PS_VERSION_];
         parent::__construct();
         $this->displayName=$this->trans('Simply Connect SMS',[], 'Modules.Simplyconnectsms.Admin');

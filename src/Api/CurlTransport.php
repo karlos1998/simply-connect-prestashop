@@ -17,7 +17,7 @@ final class CurlTransport implements Transport {
             CURLOPT_CONNECTTIMEOUT => 5,
             CURLOPT_TIMEOUT => 10,
             CURLOPT_HTTPHEADER => $lines,
-            CURLOPT_USERAGENT => 'SimplyConnectPrestaShop/0.1.0',
+            CURLOPT_USERAGENT => 'SimplyConnectPrestaShop/0.2.0',
             CURLOPT_HEADERFUNCTION => static function ($curl, string $line) use (&$responseHeaders): int {
                 $length = strlen($line);
                 $parts = explode(':', $line, 2);
