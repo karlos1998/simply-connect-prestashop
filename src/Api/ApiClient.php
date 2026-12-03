@@ -11,7 +11,7 @@ final class ApiClient {
 
     /** @return list<array{id:string,name:string,phoneNumber:?string,enabled:bool}> */
     public function endpoints(): array {
-        $data = $this->decode($this->send('GET', '/api/v1/external/endpoints'));
+        $data = $this->decode($this->send('GET', '/api/external/v1/endpoints'));
         if (!array_is_list($data)) { throw new ApiException('Invalid endpoint list.', 'server'); }
         $result = [];
         foreach ($data as $item) {
@@ -23,7 +23,7 @@ final class ApiClient {
 
     /** @return array{messageId:string,dispatchId:string,commandId:string,status:string,correlationId:?string} */
     public function sendSms(string $endpointId, string $to, string $body, string $idempotencyKey): array {
-        try { $response = $this->send('POST', '/api/v1/external/messages', ['endpointId' => $endpointId, 'to' => $to, 'body' => $body], ['Idempotency-Key' => $idempotencyKey]); }
+        try { $response = $this->send('POST', '/api/external/v1/messages', ['endpointId' => $endpointId, 'to' => $to, 'body' => $body], ['Idempotency-Key' => $idempotencyKey]); }
         catch (RuntimeException $exception) { if ($exception instanceof ApiException) { throw $exception; } throw new UnknownOutcomeException($idempotencyKey, $exception); }
         $data = $this->decode($response);
         foreach (['messageId', 'dispatchId', 'commandId', 'status'] as $field) { if (!is_string($data[$field] ?? null)) { throw new ApiException('Invalid SMS receipt.', 'server'); } }
@@ -31,7 +31,7 @@ final class ApiClient {
     }
 
     /** @return array<string,mixed> */
-    public function message(string $messageId): array { return $this->decode($this->send('GET', '/api/v1/external/messages/' . rawurlencode($messageId))); }
+    public function message(string $messageId): array { return $this->decode($this->send('GET', '/api/external/v1/messages/' . rawurlencode($messageId))); }
 
     /** @param array<string,mixed>|null $body @param array<string,string> $extra */
     private function send(string $method, string $path, ?array $body = null, array $extra = []): HttpResponse {

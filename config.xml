@@ -2,7 +2,7 @@
 <module>
   <name>simplyconnectsms</name>
   <displayName><![CDATA[Simply Connect SMS]]></displayName>
-  <version><![CDATA[0.1.0]]></version>
+  <version><![CDATA[0.2.0]]></version>
   <description><![CDATA[Transactional order SMS through Simply Connect.]]></description>
   <author><![CDATA[Simply Connect]]></author>
   <tab><![CDATA[advertising_marketing]]></tab>
